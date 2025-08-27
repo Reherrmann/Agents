@@ -86,6 +86,17 @@
             transform: translateY(-2px);
         }
         
+        .btn-secondary {
+            background: transparent;
+            color: #6366f1;
+            border: 2px solid #6366f1;
+        }
+        
+        .btn-secondary:hover {
+            background: #6366f1;
+            color: white;
+        }
+        
         .section {
             padding: 60px 0;
         }
@@ -143,6 +154,341 @@
             padding: 30px;
             border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        /* Perfil 360 do Cliente */
+        .client-profile {
+            margin-bottom: 40px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .profile-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .profile-title h2 {
+            font-size: 2rem;
+            color: #1e293b;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .profile-score {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .profile-score h3 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .profile-score p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Contribuições dos Agentes */
+        .agent-contributions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .contribution-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contribution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #6366f1;
+        }
+        
+        .contribution-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .contribution-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .contribution-title {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .contribution-content {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .contribution-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        
+        .metric-label {
+            color: #64748b;
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            color: #6366f1;
+        }
+        
+        /* Chat entre Agentes */
+        .agent-chat {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .chat-between-agents {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .agent-message {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .agent-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .agent-bubble {
+            flex: 1;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .agent-bubble::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 15px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #f1f5f9;
+        }
+        
+        .agent-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .agent-text {
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .agent-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #6366f1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+        
+        /* Conteúdo Gerado */
+        .generated-content {
+            margin-top: 30px;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .generated-content h3 {
+            color: #6366f1;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .persona-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        
+        .persona-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .persona-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .persona-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #1e293b;
+        }
+        
+        .persona-tag {
+            background: #e0e7ff;
+            color: #6366f1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        .persona-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-group h5 {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .detail-group p {
+            color: #1e293b;
+            font-weight: 500;
+        }
+        
+        .persona-section {
+            margin-bottom: 20px;
+        }
+        
+        .persona-section h5 {
+            color: #6366f1;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .persona-section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .persona-section li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .persona-section li::before {
+            content: "•";
+            color: #6366f1;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .content-image {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         
         .agents-grid {
@@ -261,6 +607,33 @@
             transform: translateX(0);
         }
         
+        .empty-content {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        
+        .empty-content i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
         @media (max-width: 768px) {
             .clients-container {
                 grid-template-columns: 1fr;
@@ -268,6 +641,20 @@
             
             .hero h1 {
                 font-size: 2rem;
+            }
+            
+            .persona-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .agent-contributions {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
             }
         }
     </style>
@@ -288,8 +675,8 @@
 
     <section class="hero">
         <div class="container">
-            <h1>Plataforma de Agentes de IA</h1>
-            <p>Gerencie seus clientes e utilize agentes especializados</p>
+            <h1>Plataforma de Agentes de IA Colaborativos</h1>
+            <p>Nossos agentes conversam entre si para criar perfis completos e personalizados</p>
             <button class="btn" onclick="document.getElementById('clients').scrollIntoView()">Ver Clientes</button>
             <button class="btn" onclick="document.getElementById('agents').scrollIntoView()">Explorar Agentes</button>
         </div>
@@ -381,6 +768,15 @@
                     <p>Resolve dúvidas e problemas em tempo real</p>
                     <button class="btn" onclick="openChat('suporte')">Conversar</button>
                 </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(168, 85, 247, 0.1); color: #a855f7;">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Criação de Personas</h3>
+                    <p>Desenvolve personas detalhadas para seu público-alvo</p>
+                    <button class="btn" onclick="openChat('personas')">Conversar</button>
+                </div>
             </div>
         </div>
     </section>
@@ -412,73 +808,135 @@
         const agents = {
             planejamento: {
                 name: "Agente de Planejamento",
+                color: "#6366f1",
+                icon: "fas fa-lightbulb",
                 welcome: "Olá! Como posso ajudar no planejamento do seu projeto?",
                 responses: [
                     "Quais são os principais objetivos do seu projeto?",
                     "Vou criar um cronograma com as etapas principais.",
                     "Recomendo dividir o projeto em fases claras.",
                     "Precisamos definir prazos realistas para cada etapa."
+                ],
+                insights: [
+                    "O cliente possui um planejamento estratégico bem definido",
+                    "As metas estabelecidas são realistas e alcançáveis",
+                    "Existe um bom alinhamento entre objetivos e recursos"
                 ]
             },
             pesquisa: {
                 name: "Agente de Pesquisa",
+                color: "#8b5cf6",
+                icon: "fas fa-search",
                 welcome: "Olá! Sobre o que você gostaria de pesquisar?",
                 responses: [
                     "Vou coletar informações de fontes confiáveis.",
                     "Encontrei dados relevantes sobre o tema.",
                     "Posso resumir os principais pontos para você.",
                     "Aqui estão as estatísticas mais recentes."
+                ],
+                insights: [
+                    "O cliente valoriza dados e informações precisas",
+                    "Demonstra interesse em tendências de mercado",
+                    "Busca constantemente por atualizações do setor"
                 ]
             },
             criacao: {
                 name: "Agente de Criação",
+                color: "#ec4899",
+                icon: "fas fa-pen-fancy",
                 welcome: "Olá! Que tipo de conteúdo você precisa criar?",
                 responses: [
                     "Para quem é este conteúdo? Qual o público-alvo?",
                     "Qual tom de voz você prefere: formal ou informal?",
                     "Vou criar um rascunho inicial para sua análise.",
                     "Adicionei elementos visuais para melhorar o conteúdo."
+                ],
+                insights: [
+                    "O cliente tem um estilo de comunicação claro e direto",
+                    "Prefere conteúdo visual e atrativo",
+                    "Valoriza a originalidade e criatividade"
                 ]
             },
             analise: {
                 name: "Agente de Análise",
+                color: "#10b981",
+                icon: "fas fa-chart-line",
                 welcome: "Olá! Que dados você gostaria que eu analisasse?",
                 responses: [
                     "Identifiquei 3 padrões principais nos seus dados.",
                     "Aqui estão 5 recomendações estratégicas.",
                     "Os dados mostram uma tendência de crescimento.",
                     "Vou preparar um relatório completo com visualizações."
+                ],
+                insights: [
+                    "O cliente é analítico e orientado por dados",
+                    "Tomada de decisão baseada em métricas",
+                    "Interesse em otimização e eficiência"
                 ]
             },
             otimizacao: {
                 name: "Agente de Otimização",
+                color: "#f59e0b",
+                icon: "fas fa-cogs",
                 welcome: "Olá! O que você gostaria de otimizar hoje?",
                 responses: [
                     "Identifiquei pontos de melhoria no seu processo.",
                     "Sugiro implementar estas 5 melhorias.",
                     "Após as otimizações, a eficiência aumentou 30%.",
                     "Vou monitorar os resultados e ajustar conforme necessário."
+                ],
+                insights: [
+                    "O cliente busca constantemente melhorias",
+                    "Aberto a experimentação e inovação",
+                    "Focado em resultados e performance"
                 ]
             },
             suporte: {
                 name: "Agente de Suporte",
+                color: "#ef4444",
+                icon: "fas fa-headset",
                 welcome: "Olá! Como posso ajudar você hoje?",
                 responses: [
                     "Entendi sua dúvida. Vou te ajudar a resolver.",
                     "Aqui está a solução para o seu problema.",
                     "Precisa de mais alguma ajuda?",
                     "Fico à disposição para auxiliar!"
+                ],
+                insights: [
+                    "O cliente valoriza atendimento rápido e eficiente",
+                    "Prefere soluções claras e diretas",
+                    "Demonstra paciência e interesse em aprender"
+                ]
+            },
+            personas: {
+                name: "Agente de Criação de Personas",
+                color: "#a855f7",
+                icon: "fas fa-user-friends",
+                welcome: "Olá! Sou especialista em criação de personas. Vamos desenvolver personas detalhadas para seu público-alvo?",
+                responses: [
+                    "Para criar uma persona eficaz, preciso entender seu produto/serviço. O que você oferece?",
+                    "Vamos começar com os dados demográficos: qual é a faixa etária, gênero e localização do seu público?",
+                    "Agora vamos definir as dores e necessidades: quais são os principais problemas que seu público enfrenta?",
+                    "Com base nas informações, vou criar uma persona completa com nome, foto e características detalhadas."
+                ],
+                insights: [
+                    "O cliente tem empatia pelo público-alvo",
+                    "Busca entender profundamente as necessidades dos usuários",
+                    "Valoriza a personalização e segmentação"
                 ]
             },
             geral: {
                 name: "Assistente Virtual",
+                color: "#64748b",
+                icon: "fas fa-robot",
                 welcome: "Olá! Sou o assistente virtual. Como posso ajudar?",
                 responses: [
                     "Posso te conectar com um agente especializado.",
                     "Com qual área você precisa de ajuda?",
                     "Estou aqui para ajudar no que precisar.",
                     "Por favor, me diga como posso auxiliar você."
-                ]
+                ],
+                insights: []
             }
         };
 
@@ -514,7 +972,10 @@
                 id: Date.now().toString(),
                 name,
                 email,
-                history: []
+                history: [],
+                generatedContent: [],
+                agentInsights: {},
+                profileScore: 0
             };
             
             clients.push(newClient);
@@ -570,21 +1031,217 @@
                 <span>${client.name}</span>
             `;
             
-            // Atualizar detalhes
+            // Atualizar detalhes com o novo layout
             const clientDetails = document.getElementById('clientDetails');
             clientDetails.innerHTML = `
-                <div style="margin-bottom: 30px;">
-                    <h3>${client.name}</h3>
-                    <p style="color: #64748b;">${client.email || 'E-mail não informado'}</p>
+                <!-- Perfil 360 do Cliente -->
+                <div class="client-profile">
+                    <div class="profile-header">
+                        <div class="profile-title">
+                            <h2>${client.name}</h2>
+                            <p style="color: #64748b;">${client.email || 'E-mail não informado'}</p>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-secondary" onclick="startAgentCollaboration()">
+                                <i class="fas fa-users"></i> Iniciar Colaboração entre IAs
+                            </button>
+                        </div>
+                        <div class="profile-score">
+                            <h3>${client.profileScore || 0}</h3>
+                            <p>Pontuação do Perfil</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contribuições dos Agentes -->
+                    <h3 style="margin-bottom: 20px;">Contribuições dos Agentes</h3>
+                    <div class="agent-contributions" id="agentContributions">
+                        ${renderAgentContributions(client)}
+                    </div>
+                    
+                    <!-- Chat entre Agentes -->
+                    <div class="agent-chat">
+                        <h3 style="margin-bottom: 15px;">
+                            <i class="fas fa-comments"></i> Conversa entre Agentes
+                        </h3>
+                        <div class="chat-between-agents" id="chatBetweenAgents">
+                            ${renderAgentChat(client)}
+                        </div>
+                        <button class="btn" onclick="startAgentCollaboration()" style="width: 100%;">
+                            <i class="fas fa-sync"></i> Atualizar Análise
+                        </button>
+                    </div>
                 </div>
                 
-                <h4>Histórico de Conversas</h4>
-                <div style="max-height: 300px; overflow-y: auto; margin-top: 15px;">
-                    ${renderClientHistory(client)}
+                <!-- Histórico de Conversas -->
+                <div style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 15px;">
+                        <i class="fas fa-history"></i> Histórico de Conversas
+                    </h3>
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        ${renderClientHistory(client)}
+                    </div>
+                </div>
+                
+                <!-- Conteúdo Gerado -->
+                <div class="generated-content">
+                    <h3><i class="fas fa-images"></i> Conteúdo Gerado</h3>
+                    ${renderGeneratedContent(client)}
                 </div>
             `;
             
             renderClientsList();
+        }
+
+        // Renderizar contribuições dos agentes
+        function renderAgentContributions(client) {
+            const agentTypes = ['planejamento', 'pesquisa', 'criacao', 'analise', 'otimizacao', 'suporte', 'personas'];
+            
+            return agentTypes.map(agentType => {
+                const agent = agents[agentType];
+                const insights = client.agentInsights[agentType] || [];
+                const hasInsights = insights.length > 0;
+                
+                return `
+                    <div class="contribution-card">
+                        <div class="contribution-header">
+                            <div class="contribution-icon" style="background: ${agent.color}20; color: ${agent.color};">
+                                <i class="${agent.icon}"></i>
+                            </div>
+                            <div class="contribution-title">${agent.name}</div>
+                        </div>
+                        <div class="contribution-content">
+                            ${hasInsights ? 
+                                insights.slice(0, 2).map(insight => `<p>• ${insight}</p>`).join('') : 
+                                '<p style="color: #94a3b8;">Ainda não há contribuições</p>'
+                            }
+                        </div>
+                        <div class="contribution-metric">
+                            <span class="metric-label">Interações</span>
+                            <span class="metric-value">${client.history ? client.history.filter(h => h.agent === agent.name).length : 0}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Renderizar chat entre agentes
+        function renderAgentChat(client) {
+            if (!client.agentChat || client.agentChat.length === 0) {
+                return `
+                    <div class="empty-content">
+                        <i class="fas fa-robot"></i>
+                        <h4>Nenhuma colaboração entre agentes ainda</h4>
+                        <p>Clique em "Iniciar Colaboração entre IAs" para começar</p>
+                    </div>
+                `;
+            }
+            
+            return client.agentChat.map(message => `
+                <div class="agent-message">
+                    <div class="agent-avatar" style="background: ${message.color};">
+                        ${message.initial}
+                    </div>
+                    <div class="agent-bubble">
+                        <div class="agent-name">
+                            ${message.agentName}
+                            <span class="agent-tag">${message.agentType}</span>
+                        </div>
+                        <div class="agent-text">${message.text}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Iniciar colaboração entre agentes
+        function startAgentCollaboration() {
+            if (!currentClientId) {
+                showNotification('Selecione um cliente primeiro', 'error');
+                return;
+            }
+            
+            const client = clients.find(c => c.id === currentClientId);
+            if (!client) return;
+            
+            // Inicializar chat e insights se não existirem
+            if (!client.agentChat) client.agentChat = [];
+            if (!client.agentInsights) client.agentInsights = {};
+            
+            // Limpar chat anterior
+            client.agentChat = [];
+            
+            // Sequência de colaboração entre agentes
+            const collaborationSequence = [
+                {
+                    agentType: 'pesquisa',
+                    message: "Com base nas conversas anteriores, identifiquei que este cliente valoriza dados precisos e busca constantemente por atualizações do setor. Isso sugere um perfil analítico e orientado por informações."
+                },
+                {
+                    agentType: 'planejamento',
+                    message: "Interessante! Como agente de planejamento, percebo que o cliente possui objetivos bem definidos e uma visão estratégica clara. Isso indica uma pessoa organizada e focada em resultados a longo prazo."
+                },
+                {
+                    agentType: 'analise',
+                    message: "Complementando, a análise das interações mostra um padrão de tomada de decisão baseada em métricas. O cliente demonstra preferência por abordagens quantitativas e busca otimização constante de processos."
+                },
+                {
+                    agentType: 'personas',
+                    message: "Excelente observações! Como especialista em personas, posso dizer que este cliente tem empatia pelo público-alvo e busca entender profundamente as necessidades dos usuários. Isso sugere um perfil voltado para experiência do cliente e satisfação do usuário."
+                },
+                {
+                    agentType: 'criacao',
+                    message: "Perfeito! O estilo de comunicação é claro e direto, com preferência por conteúdo visual e atrativo. O cliente valoriza originalidade e criatividade, o que combina com seu perfil analítico mas humano."
+                },
+                {
+                    agentType: 'otimizacao',
+                    message: "Concordo com todas as análises. O cliente busca constantemente melhorias, é aberto a experimentação e está focado em performance. Este é um perfil de inovador que não tem medo de testar novas abordagens."
+                },
+                {
+                    agentType: 'suporte',
+                    message: "Finalizando, observo que o cliente valoriza atendimento rápido e eficiente, prefere soluções claras e demonstra paciência para aprender. Isso completa o perfil de um profissional completo: analítico, criativo, humano e focado em resultados."
+                }
+            ];
+            
+            // Adicionar mensagens ao chat com atraso para criar efeito de conversa
+            collaborationSequence.forEach((item, index) => {
+                setTimeout(() => {
+                    const agent = agents[item.agentType];
+                    const message = {
+                        agentName: agent.name,
+                        agentType: item.agentType,
+                        text: item.message,
+                        color: agent.color,
+                        initial: agent.name.charAt(0),
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    client.agentChat.push(message);
+                    
+                    // Adicionar insights
+                    if (!client.agentInsights[item.agentType]) {
+                        client.agentInsights[item.agentType] = [];
+                    }
+                    
+                    // Extrair insight da mensagem
+                    const insight = item.message.split('.')[0] + '.';
+                    if (!client.agentInsights[item.agentType].includes(insight)) {
+                        client.agentInsights[item.agentType].push(insight);
+                    }
+                    
+                    // Atualizar pontuação do perfil
+                    client.profileScore = Math.min(100, (client.profileScore || 0) + 10);
+                    
+                    // Salvar e atualizar interface
+                    localStorage.setItem('clients', JSON.stringify(clients));
+                    selectClient(currentClientId);
+                    
+                    // Mostrar notificação quando terminar
+                    if (index === collaborationSequence.length - 1) {
+                        setTimeout(() => {
+                            showNotification('Análise colaborativa concluída! Perfil do cliente atualizado.');
+                        }, 500);
+                    }
+                }, index * 1500); // 1.5 segundos entre cada mensagem
+            });
         }
 
         // Renderizar histórico do cliente
@@ -605,6 +1262,80 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        // Renderizar conteúdo gerado
+        function renderGeneratedContent(client) {
+            if (!client.generatedContent || client.generatedContent.length === 0) {
+                return `
+                    <div class="empty-content">
+                        <i class="fas fa-image"></i>
+                        <h4>Nenhum conteúdo gerado ainda</h4>
+                        <p>Converse com os agentes para gerar personas e outros conteúdos visuais</p>
+                    </div>
+                `;
+            }
+            
+            return client.generatedContent.map(content => `
+                ${renderPersona(content)}
+            `).join('');
+        }
+
+        // Renderizar persona
+        function renderPersona(persona) {
+            return `
+                <div class="persona-card">
+                    <div class="persona-header">
+                        <div class="persona-avatar">${persona.name.charAt(0)}</div>
+                        <div class="persona-info">
+                            <h4>${persona.name}</h4>
+                            <span class="persona-tag">${persona.age} anos</span>
+                        </div>
+                    </div>
+                    
+                    <img src="${persona.image}" alt="${persona.name}" class="content-image">
+                    
+                    <div class="persona-details">
+                        <div class="detail-group">
+                            <h5>Profissão</h5>
+                            <p>${persona.profession}</p>
+                        </div>
+                        <div class="detail-group">
+                            <h5>Localização</h5>
+                            <p>${persona.location}</p>
+                        </div>
+                        <div class="detail-group">
+                            <h5>Renda</h5>
+                            <p>${persona.income}</p>
+                        </div>
+                        <div class="detail-group">
+                            <h5>Educação</h5>
+                            <p>${persona.education}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="persona-section">
+                        <h5><i class="fas fa-heart-broken"></i> Dores e Necessidades</h5>
+                        <ul>
+                            ${persona.pains.map(pain => `<li>${pain}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="persona-section">
+                        <h5><i class="fas fa-bullseye"></i> Objetivos</h5>
+                        <ul>
+                            ${persona.goals.map(goal => `<li>${goal}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="persona-section">
+                        <h5><i class="fas fa-laptop"></i> Comportamento Digital</h5>
+                        <ul>
+                            ${persona.behavior.map(behavior => `<li>${behavior}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
         }
 
         // Excluir cliente
@@ -688,6 +1419,100 @@
             chatBody.scrollTop = chatBody.scrollHeight;
         }
 
+        // Gerar persona
+        function generatePersona(client) {
+            const personas = [
+                {
+                    name: "Ana Silva",
+                    age: 32,
+                    profession: "Gerente de Marketing",
+                    location: "São Paulo, SP",
+                    income: "R$ 8.000,00",
+                    education: "Superior Completo",
+                    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                    pains: [
+                        "Dificuldade em medir o ROI das campanhas de marketing",
+                        "Falta de tempo para gerenciar todas as redes sociais",
+                        "Dificuldade em encontrar conteúdo relevante para o público"
+                    ],
+                    goals: [
+                        "Aumentar as vendas em 30% no próximo semestre",
+                        "Melhorar o engajamento nas redes sociais",
+                        "Automatizar processos de marketing"
+                    ],
+                    behavior: [
+                        "Acessa o LinkedIn diariamente para networking",
+                        "Consome conteúdo sobre marketing digital",
+                        "Usa Instagram para inspiração de campanhas"
+                    ]
+                },
+                {
+                    name: "Carlos Oliveira",
+                    age: 28,
+                    profession: "Desenvolvedor Full Stack",
+                    location: "Rio de Janeiro, RJ",
+                    income: "R$ 12.000,00",
+                    education: "Superior Completo",
+                    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                    pains: [
+                        "Dificuldade em manter-se atualizado com novas tecnologias",
+                        "Problemas com gerenciamento de tempo em projetos",
+                        "Falta de ferramentas adequadas para desenvolvimento"
+                    ],
+                    goals: [
+                        "Aprender novas linguagens de programação",
+                        "Melhorar a qualidade do código",
+                        "Contribuir para projetos open source"
+                    ],
+                    behavior: [
+                        "Participa de fóruns de desenvolvedores",
+                        "Segue canais do YouTube sobre programação",
+                        "Utiliza GitHub para versionamento de código"
+                    ]
+                },
+                {
+                    name: "Mariana Santos",
+                    age: 35,
+                    profession: "Empreendedora",
+                    location: "Belo Horizonte, MG",
+                    income: "R$ 15.000,00",
+                    education: "Pós-graduada",
+                    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                    pains: [
+                        "Dificuldade em conciliar trabalho e vida pessoal",
+                        "Falta de conhecimento em gestão financeira",
+                        "Problemas com contratação de talentos"
+                    ],
+                    goals: [
+                        "Expandir o negócio para outras cidades",
+                        "Melhorar a cultura organizacional",
+                        "Aumentar a lucratividade em 20%"
+                    ],
+                    behavior: [
+                        "Participa de eventos de empreendedorismo",
+                        "Busca mentoria com outros empresários",
+                        "Utiliza aplicativos de produtividade"
+                    ]
+                }
+            ];
+            
+            // Seleciona uma persona aleatória
+            const randomPersona = personas[Math.floor(Math.random() * personas.length)];
+            
+            // Adiciona ao conteúdo gerado do cliente
+            if (!client.generatedContent) {
+                client.generatedContent = [];
+            }
+            
+            client.generatedContent.push(randomPersona);
+            localStorage.setItem('clients', JSON.stringify(clients));
+            
+            // Atualiza a interface
+            selectClient(currentClientId);
+            
+            return randomPersona;
+        }
+
         // Enviar mensagem
         function sendMessage() {
             const messageInput = document.getElementById('messageInput');
@@ -724,6 +1549,14 @@
                         });
                         
                         localStorage.setItem('clients', JSON.stringify(clients));
+                        
+                        // Se for o agente de personas, gerar uma persona após a última resposta
+                        if (currentAgent === 'personas' && messageIndex === 3) {
+                            setTimeout(() => {
+                                const persona = generatePersona(client);
+                                addMessage(`Persona "${persona.name}" criada com sucesso! Você pode visualizar os detalhes na página do cliente.`, 'agent');
+                            }, 1500);
+                        }
                         
                         // Atualizar histórico se estiver visível
                         if (document.querySelector('#clientDetails')) {
