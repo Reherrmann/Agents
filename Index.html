@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes de IA - Plataforma Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6366f1;
+        }
+        
+        .current-client {
+            background: #f1f5f9;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .clients-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .clients-sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .add-client-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .clients-list {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .client-item {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .client-item:hover {
+            background: #f1f5f9;
+        }
+        
+        .client-item.active {
+            background: #6366f1;
+            color: white;
+        }
+        
+        .client-details {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .agent-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .agent-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .chat-modal {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .chat-modal.active {
+            transform: translateY(0);
+        }
+        
+        .chat-header {
+            background: #6366f1;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+        }
+        
+        .chat-input button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+        }
+        
+        .chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .clients-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>Agentes de IA</span>
+            </div>
+            <div class="current-client" id="currentClientDisplay">
+                <i class="fas fa-user"></i>
+                <span>Nenhum cliente selecionado</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Plataforma de Agentes de IA</h1>
+            <p>Gerencie seus clientes e utilize agentes especializados</p>
+            <button class="btn" onclick="document.getElementById('clients').scrollIntoView()">Ver Clientes</button>
+            <button class="btn" onclick="document.getElementById('agents').scrollIntoView()">Explorar Agentes</button>
+        </div>
+    </section>
+
+    <section class="section" id="clients">
+        <div class="container">
+            <h2>Gerenciamento de Clientes</h2>
+            
+            <div class="clients-container">
+                <div class="clients-sidebar">
+                    <h3>Adicionar Cliente</h3>
+                    <div class="add-client-form">
+                        <input type="text" id="clientName" placeholder="Nome do cliente">
+                        <input type="text" id="clientEmail" placeholder="E-mail">
+                        <button class="btn" onclick="addClient()" style="width: 100%">Adicionar</button>
+                    </div>
+                    
+                    <h3>Lista de Clientes</h3>
+                    <div class="clients-list" id="clientsList"></div>
+                </div>
+                
+                <div class="client-details" id="clientDetails">
+                    <div style="text-align: center; padding: 40px; color: #64748b;">
+                        <i class="fas fa-user-circle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3>Nenhum cliente selecionado</h3>
+                        <p>Selecione um cliente da lista para ver detalhes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="agents">
+        <div class="container">
+            <h2>Nossos Agentes Especializados</h2>
+            
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Planejamento</h3>
+                    <p>Cria estratégias detalhadas para seus projetos</p>
+                    <button class="btn" onclick="openChat('planejamento')">Conversar</button>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Pesquisa</h3>
+                    <p>Realiza pesquisas aprofundadas sobre qualquer tema</p>
+                    <button class="btn" onclick="openChat('pesquisa')">Conversar</button>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(236, 72, 153, 0.1); color: #ec4899;">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>Criação</h3>
+                    <p>Desenvolve conteúdo original e de alta qualidade</p>
+                    <button class="btn" onclick="openChat('criacao')">Conversar</button>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Análise</h3>
+                    <p>Analisa dados complexos e gera insights</p>
+                    <button class="btn" onclick="openChat('analise')">Conversar</button>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Otimização</h3>
+                    <p>Implementa melhorias em processos e resultados</p>
+                    <button class="btn" onclick="openChat('otimizacao')">Conversar</button>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Suporte</h3>
+                    <p>Resolve dúvidas e problemas em tempo real</p>
+                    <button class="btn" onclick="openChat('suporte')">Conversar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-header">
+            <h3 id="chatTitle">Agente de IA</h3>
+            <button onclick="closeChat()" style="background: none; border: none; color: white; font-size: 1.2rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Digite sua mensagem...">
+            <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <button class="chat-button" onclick="openChat('geral')">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Dados dos agentes
+        const agents = {
+            planejamento: {
+                name: "Agente de Planejamento",
+                welcome: "Olá! Como posso ajudar no planejamento do seu projeto?",
+                responses: [
+                    "Quais são os principais objetivos do seu projeto?",
+                    "Vou criar um cronograma com as etapas principais.",
+                    "Recomendo dividir o projeto em fases claras.",
+                    "Precisamos definir prazos realistas para cada etapa."
+                ]
+            },
+            pesquisa: {
+                name: "Agente de Pesquisa",
+                welcome: "Olá! Sobre o que você gostaria de pesquisar?",
+                responses: [
+                    "Vou coletar informações de fontes confiáveis.",
+                    "Encontrei dados relevantes sobre o tema.",
+                    "Posso resumir os principais pontos para você.",
+                    "Aqui estão as estatísticas mais recentes."
+                ]
+            },
+            criacao: {
+                name: "Agente de Criação",
+                welcome: "Olá! Que tipo de conteúdo você precisa criar?",
+                responses: [
+                    "Para quem é este conteúdo? Qual o público-alvo?",
+                    "Qual tom de voz você prefere: formal ou informal?",
+                    "Vou criar um rascunho inicial para sua análise.",
+                    "Adicionei elementos visuais para melhorar o conteúdo."
+                ]
+            },
+            analise: {
+                name: "Agente de Análise",
+                welcome: "Olá! Que dados você gostaria que eu analisasse?",
+                responses: [
+                    "Identifiquei 3 padrões principais nos seus dados.",
+                    "Aqui estão 5 recomendações estratégicas.",
+                    "Os dados mostram uma tendência de crescimento.",
+                    "Vou preparar um relatório completo com visualizações."
+                ]
+            },
+            otimizacao: {
+                name: "Agente de Otimização",
+                welcome: "Olá! O que você gostaria de otimizar hoje?",
+                responses: [
+                    "Identifiquei pontos de melhoria no seu processo.",
+                    "Sugiro implementar estas 5 melhorias.",
+                    "Após as otimizações, a eficiência aumentou 30%.",
+                    "Vou monitorar os resultados e ajustar conforme necessário."
+                ]
+            },
+            suporte: {
+                name: "Agente de Suporte",
+                welcome: "Olá! Como posso ajudar você hoje?",
+                responses: [
+                    "Entendi sua dúvida. Vou te ajudar a resolver.",
+                    "Aqui está a solução para o seu problema.",
+                    "Precisa de mais alguma ajuda?",
+                    "Fico à disposição para auxiliar!"
+                ]
+            },
+            geral: {
+                name: "Assistente Virtual",
+                welcome: "Olá! Sou o assistente virtual. Como posso ajudar?",
+                responses: [
+                    "Posso te conectar com um agente especializado.",
+                    "Com qual área você precisa de ajuda?",
+                    "Estou aqui para ajudar no que precisar.",
+                    "Por favor, me diga como posso auxiliar você."
+                ]
+            }
+        };
+
+        // Gerenciamento de clientes
+        let clients = JSON.parse(localStorage.getItem('clients')) || [];
+        let currentClientId = localStorage.getItem('currentClientId') || null;
+        let currentAgent = 'geral';
+        let messageIndex = 0;
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            renderClientsList();
+            
+            if (currentClientId) {
+                const client = clients.find(c => c.id === currentClientId);
+                if (client) {
+                    selectClient(currentClientId);
+                }
+            }
+        });
+
+        // Adicionar cliente
+        function addClient() {
+            const name = document.getElementById('clientName').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            
+            if (!name) {
+                showNotification('Por favor, informe o nome do cliente.', 'error');
+                return;
+            }
+            
+            const newClient = {
+                id: Date.now().toString(),
+                name,
+                email,
+                history: []
+            };
+            
+            clients.push(newClient);
+            localStorage.setItem('clients', JSON.stringify(clients));
+            
+            // Limpar formulário
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientEmail').value = '';
+            
+            renderClientsList();
+            showNotification('Cliente adicionado com sucesso!');
+        }
+
+        // Renderizar lista de clientes
+        function renderClientsList() {
+            const clientsList = document.getElementById('clientsList');
+            clientsList.innerHTML = '';
+            
+            if (clients.length === 0) {
+                clientsList.innerHTML = '<p style="text-align: center; color: #64748b;">Nenhum cliente cadastrado</p>';
+                return;
+            }
+            
+            clients.forEach(client => {
+                const div = document.createElement('div');
+                div.className = `client-item ${client.id === currentClientId ? 'active' : ''}`;
+                div.innerHTML = `
+                    <span>${client.name}</span>
+                    <div>
+                        <button onclick="selectClient('${client.id}')" style="background: none; border: none; cursor: pointer;">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button onclick="deleteClient('${client.id}')" style="background: none; border: none; cursor: pointer; margin-left: 5px;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                clientsList.appendChild(div);
+            });
+        }
+
+        // Selecionar cliente
+        function selectClient(clientId) {
+            currentClientId = clientId;
+            localStorage.setItem('currentClientId', clientId);
+            
+            const client = clients.find(c => c.id === clientId);
+            if (!client) return;
+            
+            // Atualizar header
+            document.getElementById('currentClientDisplay').innerHTML = `
+                <i class="fas fa-user"></i>
+                <span>${client.name}</span>
+            `;
+            
+            // Atualizar detalhes
+            const clientDetails = document.getElementById('clientDetails');
+            clientDetails.innerHTML = `
+                <div style="margin-bottom: 30px;">
+                    <h3>${client.name}</h3>
+                    <p style="color: #64748b;">${client.email || 'E-mail não informado'}</p>
+                </div>
+                
+                <h4>Histórico de Conversas</h4>
+                <div style="max-height: 300px; overflow-y: auto; margin-top: 15px;">
+                    ${renderClientHistory(client)}
+                </div>
+            `;
+            
+            renderClientsList();
+        }
+
+        // Renderizar histórico do cliente
+        function renderClientHistory(client) {
+            if (!client.history || client.history.length === 0) {
+                return '<p style="color: #64748b; text-align: center;">Nenhuma conversa registrada</p>';
+            }
+            
+            return client.history.map(item => `
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #6366f1;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong>${item.agent}</strong>
+                        <span style="font-size: 0.9rem; color: #64748b;">${new Date(item.timestamp).toLocaleString()}</span>
+                    </div>
+                    <div>
+                        <p><strong>Você:</strong> ${item.userMessage}</p>
+                        <p><strong>Agente:</strong> ${item.agentResponse}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Excluir cliente
+        function deleteClient(clientId) {
+            if (confirm('Tem certeza que deseja excluir este cliente?')) {
+                clients = clients.filter(c => c.id !== clientId);
+                localStorage.setItem('clients', JSON.stringify(clients));
+                
+                if (currentClientId === clientId) {
+                    currentClientId = null;
+                    localStorage.removeItem('currentClientId');
+                    
+                    document.getElementById('currentClientDisplay').innerHTML = `
+                        <i class="fas fa-user"></i>
+                        <span>Nenhum cliente selecionado</span>
+                    `;
+                    
+                    document.getElementById('clientDetails').innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: #64748b;">
+                            <i class="fas fa-user-circle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                            <h3>Nenhum cliente selecionado</h3>
+                            <p>Selecione um cliente da lista para ver detalhes</p>
+                        </div>
+                    `;
+                }
+                
+                renderClientsList();
+                showNotification('Cliente excluído com sucesso!');
+            }
+        }
+
+        // Abrir chat
+        function openChat(agentType) {
+            if (!currentClientId) {
+                showNotification('Selecione um cliente primeiro', 'error');
+                return;
+            }
+            
+            currentAgent = agentType;
+            messageIndex = 0;
+            
+            const chatModal = document.getElementById('chatModal');
+            const chatTitle = document.getElementById('chatTitle');
+            const chatBody = document.getElementById('chatBody');
+            
+            chatTitle.textContent = agents[agentType].name;
+            chatBody.innerHTML = '';
+            
+            // Mensagem de boas-vindas
+            addMessage(agents[agentType].welcome, 'agent');
+            
+            chatModal.classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('messageInput').focus();
+            }, 300);
+        }
+
+        // Fechar chat
+        function closeChat() {
+            document.getElementById('chatModal').classList.remove('active');
+        }
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, sender) {
+            const chatBody = document.getElementById('chatBody');
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                max-width: 80%;
+                padding: 12px 15px;
+                border-radius: 18px;
+                margin-bottom: 15px;
+                ${sender === 'user' ? 
+                    'background: #6366f1; color: white; align-self: flex-end; margin-left: auto;' : 
+                    'background: #f1f5f9; color: #1e293b; align-self: flex-start;'}
+            `;
+            messageDiv.textContent = text;
+            chatBody.appendChild(messageDiv);
+            
+            // Rolar para o final
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Enviar mensagem
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (message === '') return;
+            
+            // Adicionar mensagem do usuário
+            addMessage(message, 'user');
+            
+            // Salvar para o histórico
+            if (currentClientId) {
+                const client = clients.find(c => c.id === currentClientId);
+                if (client && !client.history) {
+                    client.history = [];
+                }
+                
+                const userMessage = message;
+                messageInput.value = '';
+                
+                // Resposta do agente após 1 segundo
+                setTimeout(() => {
+                    const responses = agents[currentAgent].responses;
+                    const response = responses[messageIndex % responses.length];
+                    addMessage(response, 'agent');
+                    
+                    // Salvar conversa no histórico
+                    if (client) {
+                        client.history.push({
+                            timestamp: new Date().toISOString(),
+                            agent: agents[currentAgent].name,
+                            userMessage: userMessage,
+                            agentResponse: response
+                        });
+                        
+                        localStorage.setItem('clients', JSON.stringify(clients));
+                        
+                        // Atualizar histórico se estiver visível
+                        if (document.querySelector('#clientDetails')) {
+                            selectClient(currentClientId);
+                        }
+                    }
+                    
+                    messageIndex++;
+                }, 1000);
+            }
+        }
+
+        // Notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.backgroundColor = type === 'error' ? '#ef4444' : '#10b981';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Event listeners
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
